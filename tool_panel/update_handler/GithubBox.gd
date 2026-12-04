@@ -86,7 +86,7 @@ func download_finished(result, response_code,headers,body):
 		extract_zip_to_dir()
 		base_menu.rescan_fs()
 	if requeue:
-		yield(get_tree().create_timer(0.25),"timeout")
+		yield(base_menu.get_tree().create_timer(0.25),"timeout")
 		base_menu.fetch_manifests(4)
 
 func extract_zip_to_dir():

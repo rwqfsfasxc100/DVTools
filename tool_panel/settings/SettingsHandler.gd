@@ -46,6 +46,9 @@ var current_tooltips:Dictionary = {}
 
 var plugin_script
 
+var tag_data_cache : Dictionary = {}
+
+
 func rescan_fs():
 	if plugin_script:
 		plugin_script.rescan_fs()
@@ -88,6 +91,15 @@ func init_settings():
 	cfg.load(cache_directory + "settings.cfg")
 	for i in cfg.get_section_keys("settings"):
 		config[i] = cfg.get_value("settings",i,config.get(i,null))
+	file.open("res://HevLib/pointers.gd",File.READ)
+	var text : String = file.get_as_text(true)
+	file.close()
+	if "\"res://HevLib/scripts/hardcoded_data.dat\"" in text:
+		var size : int = text.get_slice("\"res://HevLib/scripts/hardcoded_data.dat\"",1).get_slice("\n",1).get_slice("decompress(",1).get_slice(",",0).hex_to_int()
+		file.open("res://HevLib/scripts/hardcoded_data.dat",File.READ)
+		tag_data_cache = bytes2var(file.get_buffer(file.get_len()).decompress(size,1))
+		file.close()
+	
 	recheck_fs()
 	fetch_tooltips_file()
 

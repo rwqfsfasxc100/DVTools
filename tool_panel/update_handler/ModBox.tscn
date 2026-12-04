@@ -12,7 +12,7 @@ margin_top = 3.0
 margin_right = 531.0
 margin_bottom = 17.0
 size_flags_horizontal = 3
-text = "Example Mod (example.mod_id)"
+text = "MOD NAME MISSING (no ID D:)"
 
 [node name="Button" type="Button" parent="."]
 margin_left = 535.0
@@ -21,3 +21,4 @@ margin_bottom = 20.0
 text = "Download"
 
 [node name="HTTPRequest" type="HTTPRequest" parent="."]
+download_file = "user://cache/.DVTools_Cache/zip_dir/"

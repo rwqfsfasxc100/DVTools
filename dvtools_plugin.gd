@@ -76,7 +76,17 @@ var _did_enable_panel = false
 
 var plugin_settings
 
+var file:File = File.new()
+
+var has_hevlib : bool = false
+
 func _enter_tree():
+	var interface : EditorInterface = get_editor_interface()
+	has_hevlib = file.file_exists("res://HevLib/pointers.gd")
+	if not has_hevlib:
+		printerr("HEVLIB IS NOT INSTALLED! DVTools cannot function without it, and is disabling itself to prevent issues.")
+		interface.set_plugin_enabled("DVTools",false)
+		return
 	plugin_settings = load("res://addons/DVTools/tool_panel/settings/SettingsHandler.tscn").instance()
 	plugin_settings.plugin_script = self
 	add_child(plugin_settings)
@@ -86,11 +96,11 @@ func _enter_tree():
 		tool_panel_instance = ResourceLoader.load("res://addons/DVTools/tool_panel/DVToolPanel.tscn","",true).instance()
 		tool_panel_instance.connect("reload_scripts",self,"reload_open_scripts")
 		tool_panel_instance.plugin_settings = plugin_settings
-		get_editor_interface().get_editor_viewport().add_child(tool_panel_instance)
+		interface.get_editor_viewport().add_child(tool_panel_instance)
 		make_visible(false)
 		
 		# Driver detection
-		var scriptEditor = get_editor_interface().get_script_editor()
+		var scriptEditor : ScriptEditor = interface.get_script_editor()
 		scriptEditor.connect("editor_script_changed",self,"handle_driver")
 		scriptEditor.connect("script_close",self,"close_script")
 		_did_enable_panel = true
@@ -111,6 +121,8 @@ func _enter_tree():
 
 
 func _exit_tree():
+	if not has_hevlib:
+		return
 	plugin_settings = null
 	# Removing tooltips
 	get_tree().disconnect("node_added", self, "_on_node_added")
@@ -269,7 +281,6 @@ func handles(object):
 	
 	return false
 
-var file:File = File.new()
 
 
 # Tooltip handling

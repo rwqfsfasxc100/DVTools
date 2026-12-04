@@ -66,7 +66,7 @@ var hardpoint_types:Array = []
 var slot_defaults:Dictionary = {}
 
 func fetch_tags():
-	var vanilla_tags = __get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
+	var vanilla_tags = container_panel.tool_panel.plugin_settings.tag_data_cache.slot_tagging#__get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
 	slot_types = vanilla_tags.get("slot_types",[])
 	equipment_types = vanilla_tags.get("equipment_types",[])
 	alignments = vanilla_tags.get("alignments",[])

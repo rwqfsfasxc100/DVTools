@@ -84,14 +84,16 @@ func download_finished(result, response_code,headers,body):
 		file.close()
 		extract_zip_to_dir()
 		base_menu.rescan_fs()
+	else:
+		printerr("DOWNLOAD FAILED FOR ",mod_display)
 	if requeue:
-		yield(get_tree().create_timer(0.25),"timeout")
+		yield(base_menu.get_tree().create_timer(0.25),"timeout")
 		base_menu.fetch_manifests(2)
 
 func extract_zip_to_dir():
 	download.text = "Unzipping"
 	var unzip_store:String = base_download_dir + file_to_store.get_basename() + "/"
-	dir.make_dir(unzip_store)
+	dir.make_dir_recursive(unzip_store)
 	var gdunzip = load("res://addons/DVTools/miniz/miniz.gdns").new()
 	
 	gdunzip.open_read(http.download_file)
@@ -106,13 +108,17 @@ func extract_zip_to_dir():
 const destination = "res://"
 func copy_contents_from(folder:String):
 	var content = base_menu.fetch_folder_files(folder,true,false,false)
-
+	file.open("user://dump.json",File.WRITE)
+	file.store_string(JSON.print(content,"\t"))
+	file.close()
+	
 	for i in content:
 		base_menu.recursive_delete(destination + i.split("/")[0])
+	
 	for i in content:
 		var from = folder + i
 		copy_recurse(from,destination)
-
+	
 	download.text = "DONE!"
 	get_parent().remove_child(self)
 	queue_free()

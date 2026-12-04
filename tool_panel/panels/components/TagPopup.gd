@@ -94,7 +94,7 @@ func curate_tags(tags:Array) -> Array:
 
 func fetchTags():
 	var panel_settings = panel.container_panel.tool_panel.plugin_settings
-	var vanilla_tags = __get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
+	var vanilla_tags = panel_settings.tag_data_cache.slot_tagging#__get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
 	var equipment_tag_files = []
 	slot_types = vanilla_tags.get("slot_types",[])
 	equipment_types = vanilla_tags.get("equipment_types",[])

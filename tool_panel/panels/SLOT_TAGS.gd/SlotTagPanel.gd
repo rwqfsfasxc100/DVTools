@@ -50,7 +50,7 @@ func _ready():
 var equipment_types:Array = []
 
 func get_equipment_tags():
-	var vanilla_tags = __get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
+	var vanilla_tags = container_panel.tool_panel.plugin_settings.tag_data_cache.slot_tagging#__get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd")
 	equipment_types = vanilla_tags.get("equipment_types",[])
 	for tag in fetch_data_from_all_drivers("EQUIPMENT_TAGS.gd"):
 		for st in __get_script_constant_map_without_load(tag).get("EQUIPMENT_TAGS",{}).get("equipment_types",[]):
@@ -78,7 +78,7 @@ func curate_tags(tags:Array) -> Array:
 var node_names:Array = Array()
 func fetch_tags():
 	node_names.clear()
-	node_names = __get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd").vanilla_equipment_defaults_for_reference.keys()
+	node_names = container_panel.tool_panel.plugin_settings.tag_data_cache.slot_tagging#__get_script_constant_map_without_load("res://HevLib/scenes/equipment/vanilla_defaults/slot_tagging.gd").vanilla_equipment_defaults_for_reference.keys()
 	for tag in fetch_data_from_all_drivers("ADD_EQUIPMENT_SLOTS.gd"):
 		var items:Dictionary = __get_script_constant_map_without_load(tag)
 		for i in items:
