@@ -146,7 +146,6 @@ hint_tooltip = "The filepath to a release .pck file. This is used to help better
 
 If not provided or the PCK doesn't exist, uses the res://.autoconvert/ directory instead"
 size_flags_horizontal = 3
-text = "C:/Program Files (x86)/Steam/steamapps/common/dV Rings of Saturn/Delta-V.pck"
 
 [node name="Button2" type="Button" parent="PanelContainer/ScrollContainer/VBoxContainer/HevLibSettings/PCKPath"]
 margin_left = 987.0
