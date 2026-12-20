@@ -240,6 +240,12 @@ func get_this_dict_for_saving() -> Dictionary:
 			out["override_subtractive"] = override_subtractive
 		if restrict_hold_type:
 			out["restrict_hold_type"] = restrict_hold_type
-	
+		if story_flag:
+			out["story_flag"] = story_flag
+			if story_flag_max != -1:
+				out["story_flag_max"] = story_flag_max
+			if story_flag_min != -1:
+				out["story_flag_min"] = story_flag_min
+		
 	return out
 

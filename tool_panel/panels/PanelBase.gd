@@ -51,7 +51,7 @@ func SAVE():
 					driver_data = print_license_text(current_license) + driver_data
 				container_panel.save_data(driver_data,this_script_path)
 
-func convert_to_constant(data:Dictionary, constant_name:String) -> String:
+func convert_to_constant(data : Dictionary, constant_name : String) -> String:
 	var out = ""
 	if data:
 		var x = "{"

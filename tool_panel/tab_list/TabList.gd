@@ -129,13 +129,15 @@ func _save_this_as_file(file_path:String):
 				break
 	if panel:
 		if panel.has_method("save_driver_data"):
-			var data:String = panel.save_driver_data()
+			var data : String = "extends Reference\n\n" + panel.save_driver_data()
 			var current_license:String = panel.fetch_license_from_other_drivers()
 			if current_license:
 				data = panel.print_license_text(current_license) + data
 			save_data(data,file_path)
 			emit_signal("save_confirmed")
-var directory:Directory = Directory.new()
+
+var directory : Directory = Directory.new()
+
 func save_data(data:String,file_path:String):
 	if data:
 		file.open(file_path,File.WRITE)

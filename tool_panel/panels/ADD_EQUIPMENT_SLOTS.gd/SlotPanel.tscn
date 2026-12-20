@@ -119,6 +119,7 @@ margin_right = 438.0
 margin_bottom = 30.0
 can_edit_type = false
 property_type = "string"
+emit_update_signal = true
 
 [node name="slot_node_name" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 34.0
@@ -166,6 +167,7 @@ defaults_for_type = {
 "null": null,
 "string": "ExampleSlotName"
 }
+emit_update_signal = true
 
 [node name="slot_display_name" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 68.0
@@ -209,6 +211,7 @@ defaults_for_type = {
 "null": null,
 "string": "SLOT_EXAMPLE"
 }
+emit_update_signal = true
 
 [node name="has_none" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 102.0
@@ -256,6 +259,7 @@ defaults_for_type = {
 "null": null,
 "string": ""
 }
+emit_update_signal = true
 
 [node name="always_display" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 146.0
@@ -303,6 +307,7 @@ defaults_for_type = {
 "null": null,
 "string": ""
 }
+emit_update_signal = true
 
 [node name="restrict_type" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 190.0
@@ -328,6 +333,7 @@ margin_right = 438.0
 margin_bottom = 30.0
 can_edit_type = false
 property_type = "string"
+emit_update_signal = true
 
 [node name="open_by_default" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 224.0
@@ -349,6 +355,7 @@ margin_right = 438.0
 margin_bottom = 40.0
 can_edit_type = false
 property_type = "bool"
+emit_update_signal = true
 
 [node name="limit_ships" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 268.0
@@ -370,6 +377,7 @@ margin_right = 438.0
 margin_bottom = 22.0
 can_edit_type = false
 property_type = "PoolStringArray"
+emit_update_signal = true
 
 [node name="prevent_ships" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 294.0
@@ -391,6 +399,7 @@ margin_right = 438.0
 margin_bottom = 22.0
 can_edit_type = false
 property_type = "PoolStringArray"
+emit_update_signal = true
 
 [node name="story_flag" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 320.0
@@ -412,6 +421,7 @@ margin_right = 438.0
 margin_bottom = 30.0
 can_edit_type = false
 property_type = "string"
+emit_update_signal = true
 
 [node name="story_flag_min" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 354.0
@@ -459,6 +469,7 @@ defaults_for_type = {
 "null": null,
 "string": ""
 }
+emit_update_signal = true
 
 [node name="story_flag_max" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 382.0
@@ -506,6 +517,7 @@ defaults_for_type = {
 "null": null,
 "string": ""
 }
+emit_update_signal = true
 
 [node name="add_vanilla_equipment" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 410.0
@@ -549,6 +561,7 @@ defaults_for_type = {
 "null": null,
 "string": ""
 }
+emit_update_signal = true
 
 [node name="slot_type" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 454.0
@@ -693,6 +706,7 @@ margin_right = 438.0
 margin_bottom = 30.0
 can_edit_type = false
 property_type = "string"
+emit_update_signal = true
 
 [node name="override_additive" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 572.0
@@ -714,6 +728,7 @@ margin_right = 438.0
 margin_bottom = 22.0
 can_edit_type = false
 property_type = "PoolStringArray"
+emit_update_signal = true
 
 [node name="override_subtractive" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 598.0
@@ -735,6 +750,7 @@ margin_right = 438.0
 margin_bottom = 22.0
 can_edit_type = false
 property_type = "PoolStringArray"
+emit_update_signal = true
 
 [node name="restrict_hold_type" type="HBoxContainer" parent="HSplitContainer/HBoxContainer2/ScrollContainer/VBoxContainer"]
 margin_top = 624.0
