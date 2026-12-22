@@ -58,7 +58,7 @@ func reformat():
 	format[0] = mod_box.manifest_name
 	format[1] = section_box.boxname
 	format[2] = entry_box.boxname
-	default = __stringify_property(entry_box.get_data().get("default",null))
+	default = stringify_property(entry_box.get_data().get("default",null))
 
 
 func _copy_set():
@@ -79,7 +79,7 @@ func get_get():return "__get_value(\"%s\", \"%s\", \"%s\", %s)" % (format + [def
 func get_sub():return "__subscribe_to_setting_change(\"function_name\", self, \"%s\", \"%s\", \"%s\")" % format
 func get_unsub():return "__disconnect_subscription(\"function_name\", self, \"%s\", \"%s\", \"%s\")" % format
 
-static func __stringify_property(property, depth : int = 0, stringify : bool = false):
+static func stringify_property(property, depth : int = 0, stringify : bool = false):
 	var out : String = ""
 	var type : int = typeof(property)
 	match type:
@@ -122,7 +122,7 @@ static func __stringify_property(property, depth : int = 0, stringify : bool = f
 				for i in property:
 					if combine:
 						combine += ","
-					combine += "\n%s" % (tabs + __stringify_property(i,nd,false))
+					combine += "\n%s" % (tabs + stringify_property(i,nd,false))
 				out = l % [combine,etabs]
 		TYPE_BOOL:
 			out = ("true") if property else ("false")
@@ -144,7 +144,7 @@ static func __stringify_property(property, depth : int = 0, stringify : bool = f
 				for key in property:
 					if st:
 						st += ","
-					st += "\n%s" % (tabs + "%s:%s" % [__stringify_property(key,depth,false),__stringify_property(property[key],nd,false)])
+					st += "\n%s" % (tabs + "%s:%s" % [stringify_property(key,depth,false),stringify_property(property[key],nd,false)])
 				out = l % [st,etabs]
 		TYPE_INT,TYPE_REAL:
 			out = str(property)
@@ -155,21 +155,21 @@ static func __stringify_property(property, depth : int = 0, stringify : bool = f
 		TYPE_STRING:
 			out = "\"%s\"" % property
 		TYPE_TRANSFORM2D:
-			out = "Transform2D( %s, %s, %s )" % [__stringify_property(property.x,depth,false),__stringify_property(property.y,depth,false),__stringify_property(property.origin,depth,false)]
+			out = "Transform2D( %s, %s, %s )" % [stringify_property(property.x,depth,false),stringify_property(property.y,depth,false),stringify_property(property.origin,depth,false)]
 		TYPE_VECTOR2:
 			out = "Vector2( %s, %s )" % [property.x,property.y]
 		TYPE_VECTOR3:
 			out = "Vector3( %s, %s, %s )" % [property.x,property.y,property.z]
 		TYPE_AABB:
-			out = "AABB( %s, %s )" % [__stringify_property(property.position,depth,false),__stringify_property(property.size,depth,false)]
+			out = "AABB( %s, %s )" % [stringify_property(property.position,depth,false),stringify_property(property.size,depth,false)]
 		TYPE_BASIS:
-			out = "Basis( %s, %s, %s )" % [__stringify_property(property.x,depth,false),__stringify_property(property.y,depth,false),__stringify_property(property.z,depth,false)]
+			out = "Basis( %s, %s, %s )" % [stringify_property(property.x,depth,false),stringify_property(property.y,depth,false),stringify_property(property.z,depth,false)]
 		TYPE_PLANE:
-			out = "Plane( %s, %s )" % [__stringify_property(property.normal,depth,false),property.d]
+			out = "Plane( %s, %s )" % [stringify_property(property.normal,depth,false),property.d]
 		TYPE_QUAT:
 			out = "Quat( %s, %s, %s, %s )" % [property.x,property.y,property.z,property.w]
 		TYPE_TRANSFORM:
-			out = "Transform( %s, %s )" % [__stringify_property(property.basis,depth,false),__stringify_property(property.origin,depth,false)]
+			out = "Transform( %s, %s )" % [stringify_property(property.basis,depth,false),stringify_property(property.origin,depth,false)]
 		_:
 			printerr("Property ",property," uses type not currently supported")
 	if stringify:
