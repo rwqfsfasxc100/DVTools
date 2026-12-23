@@ -93,7 +93,8 @@ func _ready():
 	lc.get_node("alignment/dropdown/LineEdit").connect("text_changed",self,"make_save_needed")
 
 func make_save_needed(aval = null):
-	needs_save = true
+	if is_valid(current_button):
+		current_button.calc_hash()
 
 func save_driver_data() -> String:
 	var out:String = ""

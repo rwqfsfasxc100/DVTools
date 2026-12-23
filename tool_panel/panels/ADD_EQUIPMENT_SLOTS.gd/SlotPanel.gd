@@ -85,7 +85,8 @@ func _ready():
 	lc.get_node("story_flag_max/property_editor").connect("changed",self,"mark_as_changed")
 
 func mark_as_changed(propA = null):
-	needs_save = true
+	if is_valid(current_button):
+		current_button.calc_hash()
 
 func save_driver_data() -> String:
 	var out:String = ""
